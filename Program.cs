@@ -1,0 +1,91 @@
+﻿namespace _4U_Topic_4_Assignment
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+           
+            Random generator = new Random();
+
+            Random diceRoll = new Random();
+
+            int userMinValue, userMaxValue, randomValue, diceResultOne, diceResultTwo, userDecmlPlace;
+            double rdmDblBtwnUserMinMax, userDblMax, userDblMin;
+            //Random numbers based on user input
+
+            Console.WriteLine("Enter a minimum value: ");
+            while(!int.TryParse(Console.ReadLine(), out userMinValue))
+            {
+                Console.WriteLine("Invalid input. Please enter a valid integer for the minimum value: ");
+            }
+            Console.WriteLine("Enter a maximum value: ");
+            while (!int.TryParse(Console.ReadLine(), out userMaxValue) || userMaxValue <= userMinValue)
+            {
+                Console.WriteLine("Invalid input. Please enter a valid integer for the maximum value that is greater than the minimum value: ");
+            }
+
+            Console.WriteLine($"Here are 5 random numbers between {userMinValue} and {userMaxValue}:");
+            for (int i = 0; i < 5; i++)
+            {
+                randomValue = generator.Next(userMinValue, (userMaxValue + 1));
+                Console.Write($"{randomValue} ");
+            }
+            Console.WriteLine();
+
+            Console.WriteLine("Press enter to clear");
+            Console.ReadLine();
+            Console.Clear();
+
+            //Dice Roll Simulation
+            Console.WriteLine("Press Enter to roll the dice...");
+            Console.ReadLine();            
+            diceResultOne = diceRoll.Next(1, 7);
+            diceResultTwo = diceRoll.Next(1, 7);
+            Console.WriteLine($"You rolled a {diceResultOne} and a {diceResultTwo}. Total: {diceResultOne + diceResultTwo}");
+
+            Console.WriteLine($"Here are 3 random double values between {userMinValue} and {userMaxValue}:");
+            for (int i = 0; i < 3; i++)
+            {
+                rdmDblBtwnUserMinMax = generator.NextDouble() * ((userMaxValue + 0.001) - userMinValue) + userMinValue;
+                rdmDblBtwnUserMinMax = Math.Round(rdmDblBtwnUserMinMax, 2);
+                
+                
+                Console.Write($"{rdmDblBtwnUserMinMax} ");
+
+            }
+            Console.WriteLine("Press any key to continue");
+            Console.ReadLine();
+            Console.Clear();
+
+            //Challenge - Random double between user defined min and max with user defined decimal places
+
+            Console.WriteLine("Enter a minimum value: ");
+            while (!double.TryParse(Console.ReadLine(), out userDblMin))
+            {
+                Console.WriteLine("Invalid input. Please enter a valid number for the minimum value: ");
+            }
+
+            Console.WriteLine("Enter a maximum value: ");
+            while (!double.TryParse(Console.ReadLine(), out userDblMax) || userDblMax <= userDblMin)
+            {
+                Console.WriteLine("Invalid input. Please enter a valid number for the maximum value that is greater than the minimum value: ");
+            }
+            Console.WriteLine("Enter the number of decimal places (0-15): ");
+            while (!int.TryParse(Console.ReadLine(), out userDecmlPlace) || userDecmlPlace < 0 || userDecmlPlace > 15)
+            {
+                Console.WriteLine("Invalid input. Please enter a valid integer between 0 and 15 for the number of decimal places: ");
+            }
+            Console.WriteLine($"Here are 3 random double values between {userDblMin} and {userDblMax} with {userDecmlPlace} decimal places:");
+            for (int i = 0; i < 3; i++)
+            {
+                rdmDblBtwnUserMinMax = generator.NextDouble() * (userDblMax - userDblMin) + userDblMin;
+                rdmDblBtwnUserMinMax = Math.Round(rdmDblBtwnUserMinMax, userDecmlPlace);
+                Console.Write($"{rdmDblBtwnUserMinMax} ");
+            }
+
+
+
+
+        }
+    }
+}
