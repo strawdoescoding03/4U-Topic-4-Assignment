@@ -15,17 +15,18 @@ namespace _4U_Topic_4_Assignment
             double rdmDblBtwnUserMinMax, userDblMax, userDblMin;
             //Random numbers based on user input
 
-            Console.WriteLine("Enter a minimum value: ");
+            Console.WriteLine("Enter a minimum value (Whole Numbers Only): ");
             while(!int.TryParse(Console.ReadLine(), out userMinValue))
             {
                 Console.WriteLine("Invalid input. Please enter a valid integer for the minimum value: ");
             }
-            Console.WriteLine("Enter a maximum value: ");
+            Console.WriteLine();
+            Console.WriteLine("Enter a maximum value (Whole Numbers Only): ");
             while (!int.TryParse(Console.ReadLine(), out userMaxValue) || userMaxValue <= userMinValue)
             {
                 Console.WriteLine("Invalid input. Please enter a valid integer for the maximum value that is greater than the minimum value: ");
             }
-
+            Console.WriteLine();
             Console.WriteLine($"Here are 5 random numbers between {userMinValue} and {userMaxValue}:");
             for (int i = 0; i < 5; i++)
             {
@@ -33,8 +34,9 @@ namespace _4U_Topic_4_Assignment
                 Console.Write($"{randomValue} ");
             }
             Console.WriteLine();
+            Console.WriteLine();
 
-            Console.WriteLine($"Here are 3 random double values between {userMinValue} and {userMaxValue}:");
+            Console.WriteLine($"Here are 3 random decimal values between {userMinValue} and {userMaxValue}:");
             for (int i = 0; i < 3; i++)
             {
                 rdmDblBtwnUserMinMax = generator.NextDouble() * ((userMaxValue + 0.001) - userMinValue) + userMinValue;
@@ -44,6 +46,7 @@ namespace _4U_Topic_4_Assignment
                 Console.Write($"{rdmDblBtwnUserMinMax} ");
 
             }
+            Console.WriteLine();
             Console.WriteLine();
             Console.WriteLine("Press any key to continue");
             Console.ReadLine();
@@ -62,24 +65,27 @@ namespace _4U_Topic_4_Assignment
 
             //Challenge - Random double between user defined min and max with user defined decimal places
 
-            Console.WriteLine("Enter a minimum value: ");
+            Console.WriteLine("Enter a minimum value (Can include decimals): ");
             while (!double.TryParse(Console.ReadLine(), out userDblMin))
             {
                 Console.WriteLine("Invalid input. Please enter a valid number for the minimum value: ");
             }
-
-            Console.WriteLine("Enter a maximum value: ");
+            Console.WriteLine();
+            Console.WriteLine("Enter a maximum value (Can include decimals): ");
             while (!double.TryParse(Console.ReadLine(), out userDblMax) || userDblMax <= userDblMin)
             {
                 Console.WriteLine("Invalid input. Please enter a valid number for the maximum value that is greater than the minimum value: ");
             }
+            Console.WriteLine();
             Console.WriteLine("Enter the number of decimal places (0-15): ");
             while (!int.TryParse(Console.ReadLine(), out userDcmlPlace) || userDcmlPlace < 0 || userDcmlPlace > 15)
             {
                 Console.WriteLine("Invalid input. Please enter a valid integer between 0 and 15 for the number of decimal places: ");
             }
+            Console.WriteLine();
             Console.WriteLine($"Here are 3 random double values between {userDblMin} and {userDblMax} with {userDcmlPlace} decimal places:");
-            for (int i = 0; i < 30; i++)
+            Console.WriteLine();
+            for (int i = 0; i < 3; i++)
             {
                 rdmDblBtwnUserMinMax = generator.NextDouble() * ((userDblMax + (1/(10 * userDcmlPlace))) - userDblMin) + userDblMin;
                 rdmDblBtwnUserMinMax = Math.Round(rdmDblBtwnUserMinMax, userDcmlPlace);
